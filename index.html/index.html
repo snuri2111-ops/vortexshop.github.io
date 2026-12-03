@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX SHOP — Игровые валюты и подписки</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #38bdf8;
+            --brand-secondary: #818cf8;
+            --brand-glow: rgba(56, 189, 248, 0.25);
+            --brand-bg-tint: rgba(56, 189, 248, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.45s ease;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .ambient-bg {
+            background:
+                radial-gradient(circle at 12% 8%, var(--brand-glow), transparent 46%),
+                radial-gradient(circle at 88% 18%, var(--brand-bg-tint), transparent 48%),
+                radial-gradient(circle at 50% 95%, var(--brand-bg-tint), transparent 50%),
+                linear-gradient(180deg, #06080f 0%, #0a0f1c 55%, #070a12 100%);
+            transition: background 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-panel {
+            background: linear-gradient(155deg, rgba(18, 24, 39, 0.90), rgba(11, 16, 28, 0.94));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+            transform: translateZ(0);
+        }
+
+        .header-glass {
+            background: rgba(9, 13, 23, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateZ(0);
+        }
+
+        .brand-text {
+            color: var(--brand-primary);
+            text-shadow: 0 0 24px var(--brand-glow);
+            transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.25s ease;
+        }
+
+        .brand-badge {
+            background: var(--brand-bg-tint);
+            color: var(--brand-primary);
+            border: 1px solid var(--brand-glow);
+            box-shadow: inset 0 0 12px var(--brand-bg-tint);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-brand {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            color: #050811;
+            font-weight: 800;
+            box-shadow: 0 8px 24px -6px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-brand:hover {
+            transform: translate3d(0, -2px, 0) scale(1.015);
+            filter: brightness(1.08);
+            box-shadow: 0 14px 30px -4px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-brand:active {
+            transform: translate3d(0, 0, 0) scale(0.98);
+        }
+
+        .product-card {
+            background: linear-gradient(155deg, rgba(22, 29, 48, 0.94), rgba(12, 17, 29, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.26s ease, background 0.26s ease;
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at top right, var(--brand-bg-tint), transparent 60%);
+            opacity: 0.7;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translate3d(0, -6px, 0);
+            border-color: var(--brand-primary);
+            box-shadow: 0 22px 40px -14px var(--brand-glow);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card.selected-card {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 1px var(--brand-primary), 0 22px 42px -12px var(--brand-glow);
+        }
+
+        .service-tab {
+            background: rgba(18, 24, 38, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            user-select: none;
+        }
+
+        .service-tab:hover {
+            transform: translate3d(0, -2px, 0);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .service-tab.active {
+            background: linear-gradient(145deg, var(--brand-bg-tint), rgba(18, 24, 39, 0.92));
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 26px -8px var(--brand-glow), inset 0 0 16px var(--brand-bg-tint);
+        }
+
+        .glass-panel {
+            background: rgba(15, 20, 32, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transform: translateZ(0);
+        }
+
+        .header-glass {
+            background: rgba(10, 14, 24, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateZ(0);
+        }
+
+        .brand-text {
+            color: var(--brand-primary);
+            transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .brand-badge {
+            background: var(--brand-bg-tint);
+            color: var(--brand-primary);
+            border: 1px solid var(--brand-glow);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-brand {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            color: #050811;
+            font-weight: 800;
+            box-shadow: 0 8px 22px -6px var(--brand-glow);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-brand:hover {
+            transform: translate3d(0, -2px, 0) scale(1.01);
+            filter: brightness(1.07);
+            box-shadow: 0 12px 28px -4px var(--brand-glow);
+        }
+
+        .btn-brand:active {
+            transform: translate3d(0, 0, 0) scale(0.98);
+        }
+
+        .product-card {
+            background: linear-gradient(160deg, rgba(20, 26, 42, 0.96), rgba(13, 18, 30, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.26s ease;
+        }
+
+        .product-card:hover {
+            transform: translate3d(0, -5px, 0);
+            border-color: var(--brand-primary);
+            box-shadow: 0 18px 34px -14px var(--brand-glow);
+        }
+
+        .product-card.selected-card {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 1px var(--brand-primary), 0 20px 38px -12px var(--brand-glow);
+        }
+
+        .service-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            user-select: none;
+        }
+
+        .service-tab:hover {
+            transform: translate3d(0, -2px, 0);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .service-tab.active {
+            background: var(--brand-bg-tint);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 24px -10px var(--brand-glow);
+        }
+
+        @keyframes cardSmoothIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        .animate-card-in {
+            animation: cardSmoothIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes heroSmoothIn {
+            from {
+                opacity: 0.4;
+                transform: translate3d(0, 6px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .animate-hero-in {
+            animation: heroSmoothIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col">
+
+    <!-- Навигация -->
+    <header class="sticky top-0 z-40 header-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" onclick="switchTab('fortnite'); return false;" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center btn-brand font-display text-lg">
+                    V
+                </div>
+                <div>
+                    <span class="font-display font-black text-lg tracking-wider text-white">VORTEX <span class="brand-text">SHOP</span></span>
+                    <p class="text-[11px] text-slate-400 leading-none">Цифровой маркет • AZN ₼</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <a href="#faqSection" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition">
+                    FAQ
+                </a>
+
+                <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition" title="Админ-панель">
+                    <svg class="w-4 h-4 brand-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="hidden sm:inline">Админ</span>
+                    <span id="adminOrdersBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-white">0</span>
+                </button>
+
+                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-brand text-xs sm:text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Корзина</span>
+                    <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full text-[11px] bg-black/25 text-black font-black">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- Прокручиваемое меню вкладок сервисов -->
+        <section class="mb-8">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Выберите сервис / категорию</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="scrollTabsMenu(-280)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white font-bold transition" aria-label="Прокрутить влево">‹</button>
+                    <button onclick="scrollTabsMenu(280)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white font-bold transition" aria-label="Прокрутить вправо">›</button>
+                </div>
+            </div>
+
+            <div id="serviceTabsContainer" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2 cursor-grab active:cursor-grabbing">
+                <!-- Вкладки генерируются из JS -->
+            </div>
+        </section>
+
+        <!-- Фирменный баннер активной вкладки -->
+        <section id="tabHeroBanner" class="rounded-3xl glass-panel p-6 sm:p-8 mb-8 relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full opacity-40 blur-3xl" style="background: var(--brand-primary);"></div>
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+                <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+                    <div id="heroLogoBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center shrink-0 border border-white/15 bg-black/50 p-3.5 shadow-xl">
+                        <!-- Лого вкладки -->
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span id="heroTag" class="px-3 py-0.5 rounded-full text-[11px] font-bold brand-badge">Официальное пополнение</span>
+                            <span class="text-xs text-slate-400">• Гарантия на весь срок</span>
+                        </div>
+                        <h1 id="heroTitle" class="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">Fortnite V-Bucks & Отряд</h1>
+                        <p id="heroSubtitle" class="text-sm text-slate-300 mt-1 max-w-2xl">Мгновенное зачисление В-Баксов и активация Отряда Fortnite на ваш аккаунт.</p>
+                    </div>
+                </div>
+
+                <div id="heroPerks" class="flex flex-wrap lg:flex-col gap-2 text-xs text-slate-200 shrink-0">
+                    <!-- Преимущества вкладки -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок детального предпросмотра выбранного товара -->
+        <section id="spotlightPanel" class="hidden rounded-3xl glass-panel p-6 mb-8 border border-white/15">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="flex items-center gap-2">
+                        <span id="spotBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold brand-badge">Выбранный тариф</span>
+                        <span id="spotServiceName" class="text-xs text-slate-400 font-semibold"></span>
+                    </div>
+                    <h2 id="spotTitle" class="font-display text-xl sm:text-2xl font-bold text-white"></h2>
+                    <p id="spotDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+                    <div class="text-left md:text-right mr-2">
+                        <span class="block text-[11px] text-slate-400">Стоимость</span>
+                        <span id="spotPrice" class="font-display text-2xl font-black brand-text">0.00 ₼</span>
+                    </div>
+                    <button id="spotAddCartBtn" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-bold transition">
+                        + В корзину
+                    </button>
+                    <button id="spotOneClickBtn" class="px-5 py-3 rounded-xl btn-brand text-xs sm:text-sm">
+                        Купить в 1 клик
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Панель поиска и сортировки -->
+        <div id="filterBar" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+            <div class="relative flex-1 max-w-md">
+                <input id="searchInput" type="text" oninput="handleSearchSortChange()" placeholder="Поиск тарифа в разделе..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-white/30">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+            </div>
+            <div class="flex items-center gap-2">
+                <label for="sortSelect" class="text-xs text-slate-400 whitespace-nowrap">Сортировка:</label>
+                <select id="sortSelect" onchange="handleSearchSortChange()" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-white focus:outline-none">
+                    <option value="default" class="bg-slate-900">По умолчанию</option>
+                    <option value="price-asc" class="bg-slate-900">Сначала дешевле</option>
+                    <option value="price-desc" class="bg-slate-900">Сначала дороже</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Сетка товаров текущей вкладки -->
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Карточки товаров генерируются из JS -->
+        </div>
+
+        <!-- Блок FAQ («Частые вопросы») -->
+        <section id="faqSection" class="mt-14 rounded-3xl glass-panel p-6 sm:p-8 border border-white/10">
+            <div class="mb-6">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold brand-badge mb-2">Помощь покупателям</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Частые вопросы (FAQ)</h2>
+            </div>
+            <div id="faqList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Вопросы FAQ генерируются из JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="border-t border-white/10 py-8 mt-14 bg-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <span class="font-display font-bold text-white">VORTEX SHOP</span> — Игровая валюта и цифровые подписки в AZN (₼)
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#faqSection" class="hover:text-white transition">Частые вопросы</a>
+                <button onclick="openAdminGate()" class="hover:text-white transition">Панель управления</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Выдвижная корзина -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md glass-panel border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <h3 class="font-display text-lg font-bold text-white">Ваша корзина</h3>
+                <p class="text-xs text-slate-400">Цены указаны в азербайджанских манатах (AZN)</p>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center text-lg">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Позиции корзины -->
+        </div>
+
+        <div class="p-5 border-t border-white/10 bg-black/40 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-slate-300">Итого к оплате:</span>
+                <span id="cartTotalAmount" class="font-display text-2xl font-black brand-text">0.00 ₼</span>
+            </div>
+            <button id="cartCheckoutBtn" onclick="openCheckoutFromCart()" class="w-full py-3.5 rounded-xl btn-brand text-sm font-extrabold disabled:opacity-40 disabled:pointer-events-none">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Модальное окно оформления заказа (1 клик или из корзины) -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-panel border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative my-auto">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+
+            <!-- Экран формы заказа -->
+            <div id="checkoutFormView">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold brand-badge mb-2">Быстрое оформление</span>
+                <h3 class="font-display text-xl font-bold text-white mb-1">Оформление заказа</h3>
+                <p class="text-xs text-slate-400 mb-4">Оставьте ваши контакты — заявка мгновенно отправится менеджеру.</p>
+
+                <div id="checkoutSummaryBox" class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-4 space-y-1.5 text-xs">
+                    <!-- Выбранные товары -->
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Ваше имя *</label>
+                        <input id="orderNameInput" type="text" required placeholder="Например: Али" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Номер телефона *</label>
+                            <input id="orderPhoneInput" type="tel" required placeholder="+994 50 000 00 00" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Имя / @username в Telegram *</label>
+                            <input id="orderTelegramInput" type="text" required placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Никнейм / Email аккаунта для активации *</label>
+                        <input id="orderAccountInput" type="text" required placeholder="Epic ID, Email подписки или регион аккаунта" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-white/40">
+                    </div>
+
+                    <div id="tgDeliveryStatus" class="hidden text-xs p-3 rounded-xl border"></div>
+
+                    <button id="submitOrderBtn" type="submit" class="w-full py-3.5 rounded-xl btn-brand text-sm font-extrabold mt-2">
+                        Подтвердить покупку
+                    </button>
+                </form>
+            </div>
+
+            <!-- Экран успешного оформления -->
+            <div id="checkoutSuccessView" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl">
+                    ✓
+                </div>
+                <div>
+                    <span id="successOrderCode" class="inline-block px-3 py-1 rounded-full text-xs font-bold brand-badge mb-2">Заявка #VX-0000</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Заказ принят!</h3>
+                    <p class="text-sm sm:text-base text-emerald-300 font-semibold mt-2">
+                        Мы свяжемся с вами при первой возможности. Спасибо, что выбрали нас!
+                    </p>
+                </div>
+
+                <div id="activationGuideBox" class="text-left p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-1.5">
+                    <!-- Инструкция активации -->
+                </div>
+
+                <div id="successTgNote" class="text-[11px] text-slate-400"></div>
+
+                <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl btn-brand text-sm font-bold">
+                    Вернуться в магазин
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно ввода PIN-кода админ-панели -->
+    <div id="adminPinModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="glass-panel border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center relative">
+            <button onclick="closeAdminPinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300">✕</button>
+            <div class="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center brand-badge font-display font-bold text-lg">🔐</div>
+            <h3 class="font-display text-lg font-bold text-white">Вход в Админ-панель</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-4">Введите секретный код доступа</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••••••" class="w-full text-center tracking-widest text-lg px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white focus:outline-none">
+                <p id="adminPinError" class="hidden text-xs text-rose-400 font-semibold">Неверный код доступа</p>
+                <button type="submit" class="w-full py-3 rounded-xl btn-brand text-sm font-bold">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно Админ-панели -->
+    <div id="adminPanelModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-panel border border-white/15 rounded-3xl max-w-5xl w-full p-6 sm:p-8 my-auto max-h-[90vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-white">Админ-панель VORTEX SHOP</h3>
+                    <p class="text-xs text-slate-400">Управление ценами в AZN (₼), товарами и статусами заказов</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchAdminSubTab('products')" id="adminTabProductsBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold btn-brand">Товары и цены</button>
+                    <button onclick="switchAdminSubTab('orders')" id="adminTabOrdersBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white">Заявки и статусы</button>
+                    <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+                </div>
+            </div>
+
+            <!-- Вкладка админки: Товары и цены -->
+            <div id="adminProductsSection" class="flex-1 overflow-y-auto py-4 space-y-6">
+                <!-- Массовое изменение цен -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row items-stretch md:items-end justify-between gap-3">
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Раздел для массовой корректировки</label>
+                            <select id="bulkTabSelect" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white"></select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Изменить цены на % (напр. -10 или 15)</label>
+                            <input id="bulkPercentInput" type="number" step="1" placeholder="-10" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="applyBulkPriceChange()" class="px-4 py-2 rounded-xl btn-brand text-xs font-bold">Применить %</button>
+                        <button onclick="resetDefaultProducts()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 text-xs font-semibold">Сброс цен</button>
+                    </div>
+                </div>
+
+                <!-- Добавление нового товара -->
+                <form onsubmit="adminAddProduct(event)" class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Добавить новый товар</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <select id="newProdTab" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white"></select>
+                        <input id="newProdName" type="text" required placeholder="Название (напр. 5000 В-Баксов)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                        <input id="newProdPrice" type="number" step="0.01" min="0.1" required placeholder="Цена (AZN)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                        <input id="newProdBadge" type="text" placeholder="Бейдж (напр. Хит)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input id="newProdDesc" type="text" required placeholder="Описание товара..." class="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                        <button type="submit" class="px-5 py-2 rounded-xl btn-brand text-xs font-bold">+ Добавить</button>
+                    </div>
+                </form>
+
+                <!-- Фильтр списка товаров в админке -->
+                <div class="flex items-center justify-between gap-3">
+                    <span class="text-xs font-bold text-slate-300">Список товаров (редактирование цен и описаний):</span>
+                    <select id="adminFilterTabSelect" onchange="renderAdminProductsList()" class="px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white"></select>
+                </div>
+
+                <div id="adminProductsList" class="space-y-3">
+                    <!-- Список товаров для редактирования -->
+                </div>
+            </div>
+
+            <!-- Вкладка админки: Заявки и статусы -->
+            <div id="adminOrdersSection" class="hidden flex-1 overflow-y-auto py-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-300">История оформленных заказов и управление статусами:</span>
+                    <button onclick="clearSavedOrders()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 text-xs font-semibold">Очистить историю</button>
+                </div>
+                <div id="adminOrdersList" class="space-y-3">
+                    <!-- Заявки покупателей -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-250 pointer-events-none" style="will-change: transform, opacity;">
+        <div class="glass-panel border border-white/15 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white">
+            <span id="toastIcon">✨</span>
+            <span id="toastText">Уведомление</span>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Облачная синхронизация цен, товаров и заявок в реальном времени
+        window.CloudStore = {
+            enabled: false,
+            db: null,
+            auth: null,
+            user: null,
+            appId: typeof __app_id !== "undefined" ? __app_id : "vortex-shop-live",
+            async init() {
+                try {
+                    if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                        return false;
+                    }
+                    const firebaseConfig = typeof __firebase_config === "string"
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+
+                    const app = initializeApp(firebaseConfig);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        await signInWithCustomToken(this.auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(this.auth);
+                    }
+
+                    this.user = this.auth.currentUser;
+                    onAuthStateChanged(this.auth, (u) => { this.user = u; });
+
+                    if (!this.user) return false;
+                    this.enabled = true;
+                    this.subscribeRealtime();
+                    return true;
+                } catch (err) {
+                    console.warn("Облачный режим недоступен, используется локальный режим:", err);
+                    this.enabled = false;
+                    return false;
+                }
+            },
+            subscribeRealtime() {
+                if (!this.enabled || !this.user) return;
+
+                const productsCol = collection(this.db, "artifacts", this.appId, "public", "data", "products");
+                onSnapshot(productsCol, async (snapshot) => {
+                    if (snapshot.empty) {
+                        // Первичное заполнение облачного каталога базовыми товарами
+                        await this.seedProducts(DEFAULT_PRODUCTS);
+                        return;
+                    }
+                    const cloudList = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudList.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // Сортируем по порядку DEFAULT_PRODUCTS, новые — в конец
+                    const orderMap = new Map(DEFAULT_PRODUCTS.map((p, idx) => [p.id, idx]));
+                    cloudList.sort((a, b) => {
+                        const ia = orderMap.has(a.id) ? orderMap.get(a.id) : 9999;
+                        const ib = orderMap.has(b.id) ? orderMap.get(b.id) : 9999;
+                        return ia - ib;
+                    });
+                    products = cloudList;
+                    saveProductsLocal();
+                    renderProductsGrid(false);
+                    updateCartUI();
+                    if (!document.getElementById("adminPanelModal")?.classList.contains("hidden")) {
+                        renderAdminProductsList();
+                    }
+                }, (error) => {
+                    console.warn("Ошибка подписки на товары:", error);
+                });
+
+                const ordersCol = collection(this.db, "artifacts", this.appId, "public", "data", "orders");
+                onSnapshot(ordersCol, (snapshot) => {
+                    const cloudOrders = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudOrders.push({ docId: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudOrders.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                    orders = cloudOrders;
+                    saveOrdersLocal();
+                    updateOrdersBadge();
+                    if (!document.getElementById("adminPanelModal")?.classList.contains("hidden")) {
+                        renderAdminOrdersList();
+                    }
+                }, (error) => {
+                    console.warn("Ошибка подписки на заявки:", error);
+                });
+            },
+            async seedProducts(list) {
+                if (!this.enabled || !this.user) return;
+                for (const item of list) {
+                    const ref = doc(this.db, "artifacts", this.appId, "public", "data", "products", item.id);
+                    await setDoc(ref, item);
+                }
+            },
+            async upsertProduct(item) {
+                if (!this.enabled || !this.user) return;
+                const ref = doc(this.db, "artifacts", this.appId, "public", "data", "products", item.id);
+                await setDoc(ref, item, { merge: true });
+            },
+            async removeProduct(prodId) {
+                if (!this.enabled || !this.user) return;
+                const ref = doc(this.db, "artifacts", this.appId, "public", "data", "products", prodId);
+                await deleteDoc(ref);
+            },
+            async replaceAllProducts(list) {
+                if (!this.enabled || !this.user) return;
+                const productsCol = collection(this.db, "artifacts", this.appId, "public", "data", "products");
+                const snap = await getDocs(productsCol);
+                const newIds = new Set(list.map(p => p.id));
+                for (const d of snap.docs) {
+                    if (!newIds.has(d.id)) {
+                        await deleteDoc(d.ref);
+                    }
+                }
+                for (const item of list) {
+                    await this.upsertProduct(item);
+                }
+            },
+            async createOrder(orderObj) {
+                if (!this.enabled || !this.user) return;
+                const ordersCol = collection(this.db, "artifacts", this.appId, "public", "data", "orders");
+                await addDoc(ordersCol, orderObj);
+            },
+            async setOrderStatus(orderId, status) {
+                if (!this.enabled || !this.user) return;
+                const target = orders.find(o => o.id === orderId);
+                if (target && target.docId) {
+                    const ref = doc(this.db, "artifacts", this.appId, "public", "data", "orders", target.docId);
+                    await updateDoc(ref, { status });
+                }
+            },
+            async clearOrders() {
+                if (!this.enabled || !this.user) return;
+                const ordersCol = collection(this.db, "artifacts", this.appId, "public", "data", "orders");
+                const snap = await getDocs(ordersCol);
+                for (const d of snap.docs) {
+                    await deleteDoc(d.ref);
+                }
+            }
+        };
+    </script>
+
+    <script>
+        // Конфигурация Telegram Bot API
+        const TG_BOT_TOKEN = "9253700771:AAE2tZ1sv-NnKfbHKz4Gup1fCPyspWNjmK4";
+        const TG_CHAT_IDS = ["6122714780", "6273880825"];
+        const ADMIN_PIN = "21122110";
+
+        const STORAGE_KEY_PRODUCTS = "vortex_shop_products_v3";
+        const STORAGE_KEY_CART = "vortex_shop_cart_v3";
+        const STORAGE_KEY_ORDERS = "vortex_shop_orders_v3";
+
+        // Описание вкладок и фирменных стилей + оригинальные SVG-логотипы
+        const SERVICE_TABS = [
+            {
+                id: "fortnite",
+                name: "Fortnite",
+                tag: "Игровая валюта и подписка",
+                title: "Fortnite V-Bucks & Отряд Fortnite",
+                subtitle: "Официальное пополнение В-Баксов (800, 2400, 4500, 12500) и подписка Отряд Fortnite с гарантией.",
+                primary: "#38bdf8",
+                secondary: "#818cf8",
+                glow: "rgba(56, 189, 248, 0.28)",
+                tint: "rgba(56, 189, 248, 0.10)",
+                perks: ["⚡ Зачисление за 5–15 минут", "🛡️ Безопасно для любого региона", "🎁 Все бонусы боевого пропуска"],
+                guide: "После подтверждения оплаты менеджер свяжется с вами в Telegram для быстрого зачисления В-Баксов или активации Отряда Fortnite.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect width="64" height="64" rx="14" fill="#1D4ED8"/>
+                    <path d="M23 14H43L41.5 23H31.5V29H40L38.8 37.5H31.5V50L23 48V14Z" fill="#FFFFFF"/>
+                </svg>`
+            },
+            {
+                id: "youtube",
+                name: "YouTube",
+                tag: "YouTube Premium",
+                title: "YouTube Premium + YouTube Music",
+                subtitle: "Просмотр видео без рекламы, фоновый режим на смартфоне и полный доступ к YouTube Music.",
+                primary: "#ff2a2a",
+                secondary: "#ff6b6b",
+                glow: "rgba(255, 42, 42, 0.28)",
+                tint: "rgba(255, 42, 42, 0.10)",
+                perks: ["🚫 0 рекламы на всех устройствах", "📱 Фоновое воспроизведение и офлайн", "🎵 YouTube Music включен"],
+                guide: "Мы отправим вам приглашение или активируем YouTube Premium на ваш Google-аккаунт с сохранением всех подписок и плейлистов.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect x="6" y="14" width="52" height="36" rx="11" fill="#FF0000"/>
+                    <path d="M27 24L41 32L27 40V24Z" fill="#FFFFFF"/>
+                </svg>`
+            },
+            {
+                id: "netflix",
+                name: "Netflix",
+                tag: "Netflix 4K Ultra HD",
+                title: "Подписка Netflix Premium 4K",
+                subtitle: "Фильмы, сериалы и эксклюзивы Netflix в максимальном качестве 4K UHD + HDR без ограничений.",
+                primary: "#e50914",
+                secondary: "#b20710",
+                glow: "rgba(229, 9, 20, 0.30)",
+                tint: "rgba(229, 9, 20, 0.10)",
+                perks: ["🎬 Качество 4K Ultra HD + Dolby Atmos", "🇷🇺 Русская озвучка и субтитры", "📺 Работает на Smart TV, ПК и телефонах"],
+                guide: "Вы получите данные доступа или активацию профиля Netflix 4K сразу после подтверждения заказа менеджером.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect width="64" height="64" rx="14" fill="#141414"/>
+                    <path d="M20 14H27.5V50L20 48.5V14Z" fill="#B1060F"/>
+                    <path d="M36.5 14H44V50L36.5 48.5V14Z" fill="#B1060F"/>
+                    <path d="M20 14H27.5L44 50H36.5L20 14Z" fill="#E50914"/>
+                </svg>`
+            },
+            {
+                id: "capcut",
+                name: "CapCut",
+                tag: "CapCut Pro",
+                title: "Подписка CapCut Pro",
+                subtitle: "Все Pro-эффекты, ИИ-инструменты, автосубтитры, удаление фона и экспорт в 4K 60fps без водяных знаков.",
+                primary: "#ffffff",
+                secondary: "#38bdf8",
+                glow: "rgba(255, 255, 255, 0.22)",
+                tint: "rgba(255, 255, 255, 0.08)",
+                perks: ["✂️ Все Pro-фильтры, шрифты и переходы", "🤖 ИИ-озвучка и автосубтитры", "☁️ Облачное хранилище и ПК/Телефон"],
+                guide: "Подписка CapCut Pro активируется на ваш аккаунт или выдаётся готовый доступ с полной гарантией на весь срок.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect width="64" height="64" rx="14" fill="#0B0B0F"/>
+                    <path d="M16 21L46 39V44L16 26V21Z" fill="#FFFFFF"/>
+                    <path d="M46 21L16 39V44L46 26V21Z" fill="#FFFFFF"/>
+                    <path d="M16 21H23L16 26V21Z" fill="#FFFFFF"/>
+                    <path d="M46 21H39L46 26V21Z" fill="#FFFFFF"/>
+                    <path d="M16 44H23L16 39V44Z" fill="#FFFFFF"/>
+                    <path d="M46 44H39L46 39V44Z" fill="#FFFFFF"/>
+                </svg>`
+            },
+            {
+                id: "spotify",
+                name: "Spotify",
+                tag: "Spotify Premium",
+                title: "Подписка Spotify Premium Individual",
+                subtitle: "Миллионы треков и подкастов в высоком качестве без рекламы, с загрузкой в офлайн и любым порядком треков.",
+                primary: "#1ed760",
+                secondary: "#1db954",
+                glow: "rgba(30, 215, 96, 0.28)",
+                tint: "rgba(30, 215, 96, 0.10)",
+                perks: ["🎧 Звук 320 кбит/с без рекламы", "⬇️ Скачивание треков офлайн", "🌍 Работает без VPN после активации"],
+                guide: "Активируем Spotify Premium напрямую на ваш личный аккаунт — все ваши плейлисты и медиатека останутся на месте.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <circle cx="32" cy="32" r="26" fill="#1ED760"/>
+                    <path d="M20 25.5C28.5 23 38.5 23.8 45.5 27.8" stroke="#0B0B0F" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M21.8 32.5C28.8 30.5 36.8 31.2 42.6 34.6" stroke="#0B0B0F" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M23.5 39.2C29.2 37.6 35.4 38.2 40 40.9" stroke="#0B0B0F" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: "gemini",
+                name: "Gemini",
+                tag: "Google One AI Premium",
+                title: "Google Gemini Advanced + 2 ТБ",
+                subtitle: "Флагманские модели Google Gemini с глубоким анализом, генерацией кода, изображений и 2 ТБ в Google Диске.",
+                primary: "#60a5fa",
+                secondary: "#c084fc",
+                glow: "rgba(96, 165, 250, 0.30)",
+                tint: "rgba(96, 165, 250, 0.10)",
+                perks: ["✨ Доступ к Gemini Advanced", "💾 2 ТБ облачного хранилища Google One", "📄 Интеграция в Docs, Gmail и Drive"],
+                guide: "Подключаем Google One AI Premium (Gemini Advanced) на ваш аккаунт с полным объёмом 2 ТБ хранилища.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <defs>
+                        <linearGradient id="gemGrad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="50%" stop-color="#818CF8"/>
+                            <stop offset="100%" stop-color="#F472B6"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M32 8C33.5 22.5 41.5 30.5 56 32C41.5 33.5 33.5 41.5 32 56C30.5 41.5 22.5 33.5 8 32C22.5 30.5 30.5 22.5 32 8Z" fill="url(#gemGrad)"/>
+                </svg>`
+            },
+            {
+                id: "chatgpt",
+                name: "ChatGPT",
+                tag: "OpenAI ChatGPT Plus",
+                title: "Подписка ChatGPT Plus",
+                subtitle: "Приоритетный доступ к новейшим моделям GPT, генерации изображений, анализу файлов и голосовому режиму.",
+                primary: "#10a37f",
+                secondary: "#34d399",
+                glow: "rgba(16, 163, 127, 0.28)",
+                tint: "rgba(16, 163, 127, 0.10)",
+                perks: ["🧠 Флагманские модели GPT без лимитов", "🎨 Генерация изображений и анализ файлов", "⚡ Максимальная скорость ответов"],
+                guide: "Официально оплачиваем подписку ChatGPT Plus на ваш аккаунт OpenAI или предоставляем готовый личный аккаунт.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect width="64" height="64" rx="14" fill="#10A37F"/>
+                    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 15.5C36.6 15.5 40.4 18.8 41.2 23.2C45.3 24.4 48.2 28.2 48.2 32.7C48.2 37.2 45.3 41 41.2 42.2C40.4 46.6 36.6 49.9 32 49.9C27.4 49.9 23.6 46.6 22.8 42.2C18.7 41 15.8 37.2 15.8 32.7C15.8 28.2 18.7 24.4 22.8 23.2C23.6 18.8 27.4 15.5 32 15.5Z"/>
+                        <path d="M32 15.5V27.5L41.2 23.2"/>
+                        <path d="M48.2 32.7L37.8 26.7V37.5"/>
+                        <path d="M41.2 42.2L32 36.8L22.8 42.2"/>
+                        <path d="M15.8 32.7L26.2 38.7V27.9"/>
+                        <path d="M22.8 23.2L32 28.6L41.2 23.2"/>
+                    </g>
+                </svg>`
+            },
+            {
+                id: "xbox",
+                name: "Xbox",
+                tag: "Xbox Game Pass Ultimate",
+                title: "Xbox Game Pass Ultimate & Core",
+                subtitle: "Сотни игр для консолей Xbox и ПК, EA Play, онлайн-мультиплеер и новинки в день релиза.",
+                primary: "#22c55e",
+                secondary: "#15803d",
+                glow: "rgba(34, 197, 94, 0.28)",
+                tint: "rgba(34, 197, 94, 0.10)",
+                perks: ["🎮 Более 400 игр на Xbox и PC", "🔥 EA Play и сетевая игра включены", "🔑 Цифровой ключ или активация на профиль"],
+                guide: "Менеджер передаст цифровой код погашения или активирует Xbox Game Pass Ultimate на ваш аккаунт Microsoft.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <circle cx="32" cy="32" r="25" fill="#107C10"/>
+                    <path d="M21 16.5C24.5 18.5 28.5 21.8 32 25.5C35.5 21.8 39.5 18.5 43 16.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M17.5 45.5C20.5 38.5 25.8 31.8 32 26.5C38.2 31.8 43.5 38.5 46.5 45.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: "playstation",
+                name: "PlayStation",
+                tag: "PlayStation Plus",
+                title: "PlayStation Plus Essential / Extra / Deluxe",
+                subtitle: "Огромный каталог хитов PS4 и PS5, ежемесячные бесплатные игры, облачные сохранения и онлайн-режим.",
+                primary: "#3b82f6",
+                secondary: "#1d4ed8",
+                glow: "rgba(59, 130, 246, 0.30)",
+                tint: "rgba(59, 130, 246, 0.10)",
+                perks: ["🕹️ Каталог до 400+ игр на PS4 и PS5", "🌐 Доступ к сетевой игре онлайн", "🇹🇷/🇺🇦 Пополнение и подписки на аккаунт"],
+                guide: "Активируем подписку PS Plus нужного уровня или пополним кошелёк PlayStation Store в кратчайшие сроки.",
+                logo: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <rect width="64" height="64" rx="14" fill="#00439C"/>
+                    <path d="M26 16V48L33 50V23.5C33 21.5 34 20.5 35.8 21C37.6 21.5 38.5 23 38.5 25V36.5C43.5 38.2 47.5 36.2 47.5 30.2C47.5 24.2 43.8 20.8 37.2 18.8L26 16Z" fill="#FFFFFF"/>
+                    <path d="M24.5 41.2L14.5 44.8C12 45.7 11.8 47.5 14.5 48.3C17.2 49.1 21.2 48.8 24.5 47.6V44.2L19.5 45.9C18.3 46.3 17.5 46 18.7 45.5L24.5 43.4V41.2Z" fill="#FFFFFF"/>
+                    <path d="M35 42.2L47.5 37.8C50.2 36.8 52.5 37.5 52.5 39.2C52.5 40.9 50.2 42.2 47.2 43.2L35 47.5V44.5L45.2 41C46.4 40.6 46.4 40 45.2 40.3L35 43.8V42.2Z" fill="#FFFFFF"/>
+                </svg>`
+            }
+        ];
+
+        // Базовый каталог товаров с ценами в AZN (₼)
+        const DEFAULT_PRODUCTS = [
+            // Fortnite
+            { id: "fn-800", tabId: "fortnite", name: "800 В-Баксов (V-Bucks)", price: 14.50, months: 0, badge: "Старт", bestChoice: false, desc: "Официальное пополнение на 800 V-Bucks для покупки эмоций, обёрток и редких скинов в магазине предметов Fortnite." },
+            { id: "fn-2400", tabId: "fortnite", name: "2 400 В-Баксов (V-Bucks)", price: 36.50, months: 0, badge: "Хит продаж", bestChoice: true, desc: "Выгодный пакет 2 400 V-Bucks — хватит на легендарный скин с киркой или сразу несколько наборов в магазине." },
+            { id: "fn-4500", tabId: "fortnite", name: "4 500 В-Баксов (V-Bucks)", price: 62.00, months: 0, badge: "Выгодно", bestChoice: false, desc: "Крупный запас 4 500 V-Bucks с быстрым зачислением на ваш аккаунт Epic Games для любых платформ." },
+            { id: "fn-12500", tabId: "fortnite", name: "12 500 В-Баксов (V-Bucks)", price: 145.00, months: 0, badge: "Максимум", bestChoice: false, desc: "Максимальный пакет 12 500 V-Bucks по самой низкой цене за 1 В-Бакс. Идеально для коллекционеров." },
+            { id: "fn-crew", tabId: "fortnite", name: "Отряд Fortnite (Fortnite Crew)", price: 21.90, months: 1, badge: "Подписка", bestChoice: true, desc: "Ежемесячная подписка: эксклюзивный набор экипировки Отряда, 1 000 В-Баксов и текущий Боевой пропуск." },
+
+            // YouTube
+            { id: "yt-1m", tabId: "youtube", name: "YouTube Premium — 1 Месяц", price: 8.50, months: 1, badge: "Быстрый старт", bestChoice: false, desc: "Индивидуальная подписка YouTube Premium + YouTube Music на 1 месяц без рекламы и с фоновым воспроизведением." },
+            { id: "yt-3m", tabId: "youtube", name: "YouTube Premium — 3 Месяца", price: 22.90, months: 3, badge: "Выгодно", bestChoice: true, desc: "3 месяца полного доступа к YouTube Premium и YouTube Music на всех ваших устройствах с экономией." },
+            { id: "yt-12m", tabId: "youtube", name: "YouTube Premium — 12 Месяцев", price: 79.00, months: 12, badge: "Лучшая цена", bestChoice: false, desc: "Годовая подписка YouTube Premium без продлений каждый месяц. Максимальная выгода и полная гарантия." },
+
+            // Netflix
+            { id: "nf-1m", tabId: "netflix", name: "Netflix Premium 4K — 1 Месяц", price: 11.90, months: 1, badge: "4K UHD", bestChoice: false, desc: "Подписка Netflix максимального тарифа Ultra HD 4K + HDR на 1 месяц с русской озвучкой и субтитрами." },
+            { id: "nf-3m", tabId: "netflix", name: "Netflix Premium 4K — 3 Месяца", price: 31.50, months: 3, badge: "Популярный", bestChoice: true, desc: "3 месяца сериалов и фильмов Netflix в 4K качестве на Smart TV, компьютере или смартфоне." },
+            { id: "nf-6m", tabId: "netflix", name: "Netflix Premium 4K — 6 Месяцев", price: 58.00, months: 6, badge: "Выгодно", bestChoice: false, desc: "Полгода непрерывного доступа ко всей библиотеке Netflix Premium 4K с гарантией на весь срок." },
+
+            // CapCut
+            { id: "cc-1m", tabId: "capcut", name: "CapCut Pro — 1 Месяц", price: 13.50, months: 1, badge: "Pro доступ", bestChoice: false, desc: "Полный доступ ко всем Pro-эффектам, фильтрам, ИИ-инструментам и экспорту 4K 60fps на 1 месяц." },
+            { id: "cc-3m", tabId: "capcut", name: "CapCut Pro — 3 Месяца", price: 36.00, months: 3, badge: "Для блогеров", bestChoice: true, desc: "3 месяца CapCut Pro для монтажа Reels, TikTok и YouTube без ограничений и водяных знаков." },
+            { id: "cc-12m", tabId: "capcut", name: "CapCut Pro — 12 Месяцев", price: 119.00, months: 12, badge: "Максимум", bestChoice: false, desc: "Годовой тариф CapCut Pro со всеми будущими обновлениями ИИ и облачным хранилищем." },
+
+            // Spotify
+            { id: "sp-1m", tabId: "spotify", name: "Spotify Premium — 1 Месяц", price: 7.90, months: 1, badge: "Индивидуальный", bestChoice: false, desc: "Личный Spotify Premium на 1 месяц: музыка без рекламы, высокое качество звука и скачивание треков." },
+            { id: "sp-3m", tabId: "spotify", name: "Spotify Premium — 3 Месяца", price: 21.00, months: 3, badge: "Хит", bestChoice: true, desc: "3 месяца Spotify Premium на ваш аккаунт с сохранением всех плейлистов и рекомендаций." },
+            { id: "sp-12m", tabId: "spotify", name: "Spotify Premium — 12 Месяцев", price: 69.00, months: 12, badge: "Выгодно", bestChoice: false, desc: "Целый год музыки без границ и рекламы по самой выгодной цене за месяц." },
+
+            // Gemini
+            { id: "gm-1m", tabId: "gemini", name: "Google Gemini Advanced — 1 Месяц", price: 19.90, months: 1, badge: "AI + 2 ТБ", bestChoice: true, desc: "Подписка Google One AI Premium на 1 месяц: доступ к Gemini Advanced и 2 ТБ в Google Диске." },
+            { id: "gm-3m", tabId: "gemini", name: "Google Gemini Advanced — 3 Месяца", price: 54.00, months: 3, badge: "Профи", bestChoice: false, desc: "3 месяца мощного ИИ от Google для работы с кодом, текстами, документами и 2 ТБ облака." },
+
+            // ChatGPT
+            { id: "gpt-1m", tabId: "chatgpt", name: "ChatGPT Plus — 1 Месяц", price: 34.00, months: 1, badge: "Хит продаж", bestChoice: true, desc: "Официальная подписка ChatGPT Plus на 1 месяц: новейшие модели GPT, генерация изображений и анализ файлов." },
+            { id: "gpt-3m", tabId: "chatgpt", name: "ChatGPT Plus — 3 Месяца", price: 96.00, months: 3, badge: "Выгодно", bestChoice: false, desc: "3 месяца стабильного доступа к ChatGPT Plus без очередей и с максимальными лимитами сообщений." },
+
+            // Xbox
+            { id: "xb-1m", tabId: "xbox", name: "Xbox Game Pass Ultimate — 1 Месяц", price: 16.50, months: 1, badge: "Xbox + PC", bestChoice: false, desc: "1 месяц Game Pass Ultimate: более 400 игр на консоли Xbox и ПК, EA Play и сетевая игра онлайн." },
+            { id: "xb-3m", tabId: "xbox", name: "Xbox Game Pass Ultimate — 3 Месяца", price: 44.00, months: 3, badge: "Хит игроков", bestChoice: true, desc: "3 месяца Game Pass Ultimate с мгновенным доступом ко всем новинкам Xbox Game Studios." },
+            { id: "xb-12m", tabId: "xbox", name: "Xbox Game Pass Ultimate — 12 Месяцев", price: 149.00, months: 12, badge: "Максимум", bestChoice: false, desc: "Годовая подписка Xbox Game Pass Ultimate по суперцене с полной гарантией активации." },
+
+            // PlayStation
+            { id: "ps-extra-3m", tabId: "playstation", name: "PS Plus Extra — 3 Месяца", price: 48.00, months: 3, badge: "Каталог игр", bestChoice: false, desc: "Подписка PlayStation Plus Extra на 3 месяца: каталог из сотен хитов PS4/PS5, онлайн и игры месяца." },
+            { id: "ps-extra-12m", tabId: "playstation", name: "PS Plus Extra — 12 Месяцев", price: 139.00, months: 12, badge: "Хит PS5", bestChoice: true, desc: "Годовая подписка PS Plus Extra — лучший выбор для владельцев PlayStation 4 и PlayStation 5." },
+            { id: "ps-deluxe-12m", tabId: "playstation", name: "PS Plus Deluxe — 12 Месяцев", price: 162.00, months: 12, badge: "Максимум", bestChoice: false, desc: "Максимальный уровень PS Plus Deluxe на 12 месяцев: классика PS1/PS2/PSP, пробные версии новинок и весь каталог Extra." }
+        ];
+
+        const FAQ_ITEMS = [
+            {
+                q: "Как быстро приходят В-Баксы и активируются подписки?",
+                a: "Обычно выполнение заказа занимает от 5 до 20 минут после подтверждения заявки менеджером. В редких случаях при высокой нагрузке серверов — до 1 часа."
+            },
+            {
+                q: "Безопасно ли покупать подписки и В-Баксы для моего аккаунта?",
+                a: "Да, мы используем только официальные методы оплаты и лицензионные коды. Никаких рисков блокировки или отката покупок."
+            },
+            {
+                q: "Работают ли подписки YouTube, Spotify, Netflix и ChatGPT в Азербайджане?",
+                a: "Да! Все подписки полностью работают в Азербайджане и других странах на любых устройствах (iOS, Android, ПК, Smart TV, PS5, Xbox)."
+            },
+            {
+                q: "Что делать после нажатия кнопки «Купить в 1 клик»?",
+                a: "Укажите ваше имя, телефон, Telegram и данные аккаунта. Заявка сразу попадёт к нам, и мы свяжемся с вами при первой возможности."
+            }
+        ];
+
+        // Состояние приложения
+        let products = [];
+        let cart = [];
+        let orders = [];
+        let activeTabId = "fortnite";
+        let selectedProductId = null;
+        let checkoutItemsTemp = [];
+
+        // Утилиты форматирования и экранирования
+        function formatAZN(value) {
+            const num = Number(value) || 0;
+            return `${num.toFixed(2)} ₼`;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function showToast(message, icon = "✨") {
+            const box = document.getElementById("toastBox");
+            const textEl = document.getElementById("toastText");
+            const iconEl = document.getElementById("toastIcon");
+            if (!box || !textEl || !iconEl) return;
+
+            textEl.textContent = message;
+            iconEl.textContent = icon;
+            box.classList.remove("translate-y-24", "opacity-0");
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add("translate-y-24", "opacity-0");
+            }, 3000);
+        }
+
+        // Инициализация хранилища и интерфейса
+        async function initStore() {
+            try {
+                const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                const parsedProducts = savedProducts ? JSON.parse(savedProducts) : null;
+                products = (Array.isArray(parsedProducts) && parsedProducts.length > 0)
+                    ? parsedProducts
+                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            } catch (e) {
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+
+            try {
+                const savedCart = localStorage.getItem(STORAGE_KEY_CART);
+                const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+                cart = Array.isArray(parsedCart) ? parsedCart : [];
+            } catch (e) {
+                cart = [];
+            }
+
+            try {
+                const savedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
+                const parsedOrders = savedOrders ? JSON.parse(savedOrders) : [];
+                orders = Array.isArray(parsedOrders) ? parsedOrders : [];
+            } catch (e) {
+                orders = [];
+            }
+
+            renderServiceTabs();
+            renderFaq();
+            switchTab("fortnite", false);
+            updateCartUI();
+            updateOrdersBadge();
+            initTabsMenuScroll();
+
+            if (window.CloudStore && typeof window.CloudStore.init === "function") {
+                await window.CloudStore.init();
+            }
+        }
+
+        function saveProductsLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+            } catch (e) {
+                console.warn("Ошибка сохранения товаров", e);
+            }
+        }
+
+        function saveProducts() {
+            saveProductsLocal();
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+            } catch (e) {
+                console.warn("Ошибка сохранения корзины", e);
+            }
+        }
+
+        function saveOrdersLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+            } catch (e) {
+                console.warn("Ошибка сохранения заявок", e);
+            }
+        }
+
+        function saveOrders() {
+            saveOrdersLocal();
+        }
+
+        function updateOrdersBadge() {
+            const badge = document.getElementById("adminOrdersBadge");
+            if (badge) badge.textContent = String(orders.length);
+        }
+
+        // Применение фирменной темы под выбранную вкладку
+        function applyBrandTheme(tab) {
+            if (!tab) return;
+            const root = document.documentElement;
+            root.style.setProperty("--brand-primary", tab.primary);
+            root.style.setProperty("--brand-secondary", tab.secondary);
+            root.style.setProperty("--brand-glow", tab.glow);
+            root.style.setProperty("--brand-bg-tint", tab.tint);
+        }
+
+        // Отрисовка вкладок сервисов
+        function renderServiceTabs() {
+            const container = document.getElementById("serviceTabsContainer");
+            if (!container) return;
+
+            container.innerHTML = SERVICE_TABS.map(tab => `
+                <button
+                    type="button"
+                    data-tab-id="${tab.id}"
+                    onclick="switchTab('${tab.id}')"
+                    class="service-tab shrink-0 flex items-center gap-3 px-4 py-3 rounded-2xl text-left ${tab.id === activeTabId ? "active" : ""}">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden shrink-0 bg-black/40 p-1 flex items-center justify-center">
+                        ${tab.logo}
+                    </div>
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-white leading-tight">${escapeHtml(tab.name)}</div>
+                        <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${escapeHtml(tab.tag)}</div>
+                    </div>
+                </button>
+            `).join("");
+        }
+
+        // Горизонтальная прокрутка вкладок стрелками, колесиком и перетаскиванием
+        function scrollTabsMenu(offset) {
+            const container = document.getElementById("serviceTabsContainer");
+            if (container) {
+                container.scrollBy({ left: offset, behavior: "smooth" });
+            }
+        }
+
+        function initTabsMenuScroll() {
+            const slider = document.getElementById("serviceTabsContainer");
+            if (!slider) return;
+
+            slider.addEventListener("wheel", (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    slider.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            let isDown = false;
+            let startX = 0;
+            let scrollLeft = 0;
+
+            slider.addEventListener("mousedown", (e) => {
+                isDown = true;
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener("mouseleave", () => { isDown = false; });
+            slider.addEventListener("mouseup", () => { isDown = false; });
+            slider.addEventListener("mousemove", (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 1.4;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        }
+
+        // Переключение вкладки
+        function switchTab(tabId, hideSpotlight = true) {
+            const tab = SERVICE_TABS.find(t => t.id === tabId) || SERVICE_TABS[0];
+            activeTabId = tab.id;
+
+            if (hideSpotlight) {
+                selectedProductId = null;
+                const spot = document.getElementById("spotlightPanel");
+                if (spot) spot.classList.add("hidden");
+            }
+
+            applyBrandTheme(tab);
+
+            document.querySelectorAll(".service-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tabId === tab.id);
+            });
+
+            const heroLogo = document.getElementById("heroLogoBox");
+            const heroTag = document.getElementById("heroTag");
+            const heroTitle = document.getElementById("heroTitle");
+            const heroSubtitle = document.getElementById("heroSubtitle");
+            const heroPerks = document.getElementById("heroPerks");
+            const heroBanner = document.getElementById("tabHeroBanner");
+
+            if (heroBanner) {
+                heroBanner.classList.remove("animate-hero-in");
+                void heroBanner.offsetWidth;
+                heroBanner.classList.add("animate-hero-in");
+            }
+
+            if (heroLogo) heroLogo.innerHTML = tab.logo;
+            if (heroTag) heroTag.textContent = tab.tag;
+            if (heroTitle) heroTitle.textContent = tab.title;
+            if (heroSubtitle) heroSubtitle.textContent = tab.subtitle;
+            if (heroPerks) {
+                heroPerks.innerHTML = tab.perks.map(perk => `
+                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-medium">${escapeHtml(perk)}</span>
+                `).join("");
+            }
+
+            const searchInput = document.getElementById("searchInput");
+            if (searchInput) searchInput.value = "";
+
+            renderProductsGrid(true);
+        }
+
+        function handleSearchSortChange() {
+            renderProductsGrid(false);
+        }
+
+        // Отрисовка карточек товаров текущей вкладки
+        function renderProductsGrid(animate = false) {
+            const grid = document.getElementById("productsGrid");
+            if (!grid) return;
+
+            const searchVal = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+            const sortVal = document.getElementById("sortSelect")?.value || "default";
+
+            let list = products.filter(p => p.tabId === activeTabId);
+
+            if (searchVal) {
+                list = list.filter(p =>
+                    p.name.toLowerCase().includes(searchVal) ||
+                    p.desc.toLowerCase().includes(searchVal)
+                );
+            }
+
+            if (sortVal === "price-asc") {
+                list = [...list].sort((a, b) => a.price - b.price);
+            } else if (sortVal === "price-desc") {
+                list = [...list].sort((a, b) => b.price - a.price);
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 glass-panel rounded-3xl border border-white/10">
+                        <p class="text-slate-300 font-semibold">В этом разделе пока нет подходящих тарифов.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tab = SERVICE_TABS.find(t => t.id === activeTabId);
+
+            grid.innerHTML = list.map((prod, index) => {
+                const isSelected = prod.id === selectedProductId;
+                const perMonthText = (prod.months && prod.months > 1)
+                    ? `≈ ${formatAZN(prod.price / prod.months)} / мес.`
+                    : "";
+                const animStyle = animate ? `style="animation-delay: ${Math.min(index * 35, 210)}ms;"` : "";
+                const animClass = animate ? "animate-card-in" : "";
+
+                return `
+                    <article onclick="selectProductSpotlight('${escapeHtml(prod.id)}')" ${animStyle} class="product-card ${animClass} ${isSelected ? "selected-card" : ""} rounded-3xl p-6 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-black/40 p-1 flex items-center justify-center">
+                                        ${tab ? tab.logo : ""}
+                                    </div>
+                                    ${prod.badge ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold brand-badge">${escapeHtml(prod.badge)}</span>` : ""}
+                                </div>
+                                ${prod.bestChoice ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40">★ Лучший выбор</span>` : ""}
+                            </div>
+
+                            <h3 class="font-display text-lg font-bold text-white mb-2">${escapeHtml(prod.name)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">${escapeHtml(prod.desc)}</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 space-y-4">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    <span class="font-display text-2xl font-black brand-text">${formatAZN(prod.price)}</span>
+                                    ${perMonthText ? `<span class="block text-[11px] text-slate-400 mt-0.5">${perMonthText}</span>` : ""}
+                                </div>
+                                <span class="text-[11px] text-emerald-400 font-semibold">● В наличии</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5" onclick="event.stopPropagation()">
+                                <button type="button" onclick="addToCart('${escapeHtml(prod.id)}')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+                                    + В корзину
+                                </button>
+                                <button type="button" onclick="buyOneClick('${escapeHtml(prod.id)}')" class="py-2.5 px-3 rounded-xl btn-brand text-xs">
+                                    Купить в 1 клик
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Выбор карточки товара — смена акцента и показ панели предпросмотра
+        function selectProductSpotlight(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            selectedProductId = prod.id;
+            const tab = SERVICE_TABS.find(t => t.id === prod.tabId);
+            if (tab) applyBrandTheme(tab);
+
+            const spot = document.getElementById("spotlightPanel");
+            if (spot) {
+                spot.classList.remove("hidden");
+                document.getElementById("spotBadge").textContent = prod.badge || "Выбранный тариф";
+                document.getElementById("spotServiceName").textContent = tab ? tab.name : "";
+                document.getElementById("spotTitle").textContent = prod.name;
+                document.getElementById("spotDesc").textContent = prod.desc;
+                document.getElementById("spotPrice").textContent = formatAZN(prod.price);
+
+                document.getElementById("spotAddCartBtn").onclick = () => addToCart(prod.id);
+                document.getElementById("spotOneClickBtn").onclick = () => buyOneClick(prod.id);
+            }
+
+            renderProductsGrid();
+        }
+
+        // Корзина
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ productId, qty: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`Добавлено: ${prod.name}`, "🛒");
+        }
+
+        function changeCartQty(productId, delta) {
+            const idx = cart.findIndex(item => item.productId === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.productId !== productId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Очищаем позиции удаленных товаров
+            cart = cart.filter(item => products.some(p => p.id === item.productId));
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById("cartCountBadge");
+            if (badge) badge.textContent = String(totalQty);
+
+            const listEl = document.getElementById("cartItemsList");
+            const totalEl = document.getElementById("cartTotalAmount");
+            const checkoutBtn = document.getElementById("cartCheckoutBtn");
+            if (!listEl || !totalEl || !checkoutBtn) return;
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 space-y-2">
+                        <div class="text-4xl">🛒</div>
+                        <p class="text-sm font-semibold text-slate-300">Корзина пока пуста</p>
+                        <p class="text-xs">Выберите нужный тариф и добавьте его в корзину</p>
+                    </div>
+                `;
+                totalEl.textContent = "0.00 ₼";
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let totalSum = 0;
+            listEl.innerHTML = cart.map(item => {
+                const prod = products.find(p => p.id === item.productId);
+                if (!prod) return "";
+                const itemSum = prod.price * item.qty;
+                totalSum += itemSum;
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(prod.name)}</h4>
+                            <span class="text-xs font-bold brand-text">${formatAZN(itemSum)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="changeCartQty('${escapeHtml(prod.id)}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">−</button>
+                            <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+                            <button onclick="changeCartQty('${escapeHtml(prod.id)}', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
+                            <button onclick="removeFromCart('${escapeHtml(prod.id)}')" class="ml-1 w-7 h-7 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs" title="Удалить">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            totalEl.textContent = formatAZN(totalSum);
+            checkoutBtn.disabled = false;
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById("cartOverlay");
+            const drawer = document.getElementById("cartDrawer");
+            if (!overlay || !drawer) return;
+
+            if (open) {
+                overlay.classList.remove("hidden");
+                drawer.classList.remove("translate-x-full");
+            } else {
+                overlay.classList.add("hidden");
+                drawer.classList.add("translate-x-full");
+            }
+        }
+
+        // Оформление заказа в 1 клик и из корзины
+        function buyOneClick(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            checkoutItemsTemp = [{ product: prod, qty: 1, fromCart: false }];
+            openCheckoutModal();
+        }
+
+        function openCheckoutFromCart() {
+            if (cart.length === 0) return;
+
+            checkoutItemsTemp = cart.map(item => {
+                const prod = products.find(p => p.id === item.productId);
+                return prod ? { product: prod, qty: item.qty, fromCart: true } : null;
+            }).filter(Boolean);
+
+            if (checkoutItemsTemp.length === 0) return;
+            toggleCart(false);
+            openCheckoutModal();
+        }
+
+        function openCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            const formView = document.getElementById("checkoutFormView");
+            const successView = document.getElementById("checkoutSuccessView");
+            const summaryBox = document.getElementById("checkoutSummaryBox");
+            const tgStatus = document.getElementById("tgDeliveryStatus");
+
+            if (!modal || !formView || !successView || !summaryBox) return;
+
+            formView.classList.remove("hidden");
+            successView.classList.add("hidden");
+            if (tgStatus) tgStatus.classList.add("hidden");
+
+            let total = 0;
+            const lines = checkoutItemsTemp.map(entry => {
+                const sub = entry.product.price * entry.qty;
+                total += sub;
+                return `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-200">${escapeHtml(entry.product.name)} × ${entry.qty}</span>
+                        <span class="font-bold text-white">${formatAZN(sub)}</span>
+                    </div>
+                `;
+            });
+
+            lines.push(`
+                <div class="pt-2 mt-2 border-t border-white/10 flex items-center justify-between text-sm">
+                    <span class="font-bold text-slate-300">Итого:</span>
+                    <span class="font-display font-black brand-text">${formatAZN(total)}</span>
+                </div>
+            `);
+
+            summaryBox.innerHTML = lines.join("");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        // Отправка сообщения в Telegram на оба ID
+        async function sendTelegramNotification(messageText) {
+            const results = [];
+
+            for (const chatId of TG_CHAT_IDS) {
+                const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            chat_id: chatId,
+                            text: messageText
+                        })
+                    });
+                    const data = await response.json();
+                    if (data && data.ok) {
+                        results.push({ chatId, ok: true });
+                    } else {
+                        results.push({ chatId, ok: false, error: (data && data.description) || "Ошибка API" });
+                    }
+                } catch (err) {
+                    // Запасной запрос через GET beacon на случай CORS/блокировок в iframe
+                    try {
+                        const fallbackUrl = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(chatId)}&text=${encodeURIComponent(messageText)}`;
+                        await fetch(fallbackUrl, { mode: "no-cors" });
+                        results.push({ chatId, ok: true, fallback: true });
+                    } catch (e2) {
+                        results.push({ chatId, ok: false, error: "Сеть заблокирована" });
+                    }
+                }
+            }
+
+            return results;
+        }
+
+        // Обработка подтверждения заказа
+        async function submitOrder(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("orderNameInput").value.trim();
+            const phone = document.getElementById("orderPhoneInput").value.trim();
+            const telegram = document.getElementById("orderTelegramInput").value.trim();
+            const accountData = document.getElementById("orderAccountInput").value.trim();
+            const submitBtn = document.getElementById("submitOrderBtn");
+
+            if (!name || !phone || !telegram || !accountData) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Отправка заявки...";
+
+            const orderCode = "VX-" + Math.floor(1000 + Math.random() * 9000);
+            let total = 0;
+            const itemsLines = checkoutItemsTemp.map(entry => {
+                const sub = entry.product.price * entry.qty;
+                total += sub;
+                return `• ${entry.product.name} × ${entry.qty} — ${formatAZN(sub)}`;
+            });
+
+            const tgMessage = [
+                `🛒 НОВЫЙ ЗАКАЗ В VORTEX SHOP (${orderCode})`,
+                ``,
+                `📦 Товары:`,
+                ...itemsLines,
+                ``,
+                `💰 Итоговая сумма: ${formatAZN(total)}`,
+                `👤 Имя покупателя: ${name}`,
+                `📞 Телефон: ${phone}`,
+                `✈️ Telegram: ${telegram}`,
+                `🎮 Аккаунт / данные: ${accountData}`,
+                `🕒 Время: ${new Date().toLocaleString("ru-RU")}`
+            ].join("\n");
+
+            const tgResults = await sendTelegramNotification(tgMessage);
+
+            // Сохраняем заказ в историю (локально и в облако)
+            const newOrderRecord = {
+                id: orderCode,
+                ts: Date.now(),
+                createdAt: new Date().toLocaleString("ru-RU"),
+                name,
+                phone,
+                telegram,
+                accountData,
+                total,
+                status: "В ожидании",
+                itemsSummary: checkoutItemsTemp.map(e => `${e.product.name} × ${e.qty}`).join(", ")
+            };
+
+            orders.unshift(newOrderRecord);
+            saveOrders();
+            updateOrdersBadge();
+
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.createOrder(newOrderRecord).catch(console.warn);
+            }
+
+            // Если покупка была из корзины — очищаем её
+            if (checkoutItemsTemp.some(e => e.fromCart)) {
+                cart = [];
+                saveCart();
+                updateCartUI();
+            }
+
+            const firstTabId = (checkoutItemsTemp[0] && checkoutItemsTemp[0].product.tabId) || activeTabId;
+            const tabInfo = SERVICE_TABS.find(t => t.id === firstTabId);
+
+            document.getElementById("successOrderCode").textContent = `Заявка #${orderCode}`;
+            document.getElementById("activationGuideBox").innerHTML = `
+                <div class="font-bold text-white">📌 Инструкция по получению:</div>
+                <p>${escapeHtml(tabInfo ? tabInfo.guide : "Менеджер свяжется с вами в Telegram для активации заказа.")}</p>
+            `;
+
+            const failed = tgResults.filter(r => !r.ok);
+            const noteEl = document.getElementById("successTgNote");
+            if (failed.length === 0) {
+                noteEl.textContent = "Уведомление успешно передано менеджерам в Telegram.";
+            } else {
+                noteEl.textContent = `Примечание Telegram: проверьте, что у бота нажат /start (${failed.map(f => f.error).join(", ")}).`;
+            }
+
+            document.getElementById("checkoutFormView").classList.add("hidden");
+            document.getElementById("checkoutSuccessView").classList.remove("hidden");
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Подтвердить покупку";
+        }
+
+        // FAQ
+        function renderFaq() {
+            const container = document.getElementById("faqList");
+            if (!container) return;
+
+            container.innerHTML = FAQ_ITEMS.map(item => `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+                    <h3 class="text-sm font-bold text-white">${escapeHtml(item.q)}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.a)}</p>
+                </div>
+            `).join("");
+        }
+
+        // Админ-панель (PIN: 21122110)
+        function openAdminGate() {
+            const modal = document.getElementById("adminPinModal");
+            const input = document.getElementById("adminPinInput");
+            const err = document.getElementById("adminPinError");
+            if (!modal || !input) return;
+
+            input.value = "";
+            if (err) err.classList.add("hidden");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAdminPinModal() {
+            const modal = document.getElementById("adminPinModal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function verifyAdminPin(event) {
+            event.preventDefault();
+            const val = document.getElementById("adminPinInput").value.trim();
+            const err = document.getElementById("adminPinError");
+
+            if (val === ADMIN_PIN) {
+                closeAdminPinModal();
+                openAdminPanel();
+            } else if (err) {
+                err.classList.remove("hidden");
+            }
+        }
+
+        function openAdminPanel() {
+            const modal = document.getElementById("adminPanelModal");
+            if (!modal) return;
+
+            const tabOptions = SERVICE_TABS.map(t => `<option value="${t.id}" class="bg-slate-900">${escapeHtml(t.name)}</option>`).join("");
+            document.getElementById("bulkTabSelect").innerHTML = `<option value="all" class="bg-slate-900">Все разделы</option>` + tabOptions;
+            document.getElementById("newProdTab").innerHTML = tabOptions;
+            document.getElementById("adminFilterTabSelect").innerHTML = `<option value="all" class="bg-slate-900">Все разделы</option>` + tabOptions;
+
+            switchAdminSubTab("products");
+            renderAdminProductsList();
+            renderAdminOrdersList();
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById("adminPanelModal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function switchAdminSubTab(sub) {
+            const prodSec = document.getElementById("adminProductsSection");
+            const ordSec = document.getElementById("adminOrdersSection");
+            const prodBtn = document.getElementById("adminTabProductsBtn");
+            const ordBtn = document.getElementById("adminTabOrdersBtn");
+
+            if (sub === "orders") {
+                prodSec.classList.add("hidden");
+                ordSec.classList.remove("hidden");
+                ordBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold btn-brand";
+                prodBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white";
+                renderAdminOrdersList();
+            } else {
+                ordSec.classList.add("hidden");
+                prodSec.classList.remove("hidden");
+                prodBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold btn-brand";
+                ordBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white";
+                renderAdminProductsList();
+            }
+        }
+
+        function renderAdminProductsList() {
+            const container = document.getElementById("adminProductsList");
+            const filterTab = document.getElementById("adminFilterTabSelect")?.value || "all";
+            if (!container) return;
+
+            const filtered = filterTab === "all" ? products : products.filter(p => p.tabId === filterTab);
+
+            container.innerHTML = filtered.map(prod => {
+                const tab = SERVICE_TABS.find(t => t.id === prod.tabId);
+                return `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold brand-badge">${escapeHtml(tab ? tab.name : prod.tabId)}</span>
+                            <button onclick="adminDeleteProduct('${escapeHtml(prod.id)}')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Удалить товар</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <input type="text" value="${escapeHtml(prod.name)}" onchange="adminUpdateProduct('${escapeHtml(prod.id)}', 'name', this.value)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white font-semibold">
+                            <div class="flex items-center gap-2">
+                                <input type="number" step="0.01" min="0.1" value="${prod.price}" onchange="adminUpdateProduct('${escapeHtml(prod.id)}', 'price', this.value)" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white font-bold">
+                                <span class="text-xs font-bold brand-text">AZN</span>
+                            </div>
+                            <input type="text" value="${escapeHtml(prod.badge || "")}" placeholder="Бейдж" onchange="adminUpdateProduct('${escapeHtml(prod.id)}', 'badge', this.value)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                        </div>
+                        <input type="text" value="${escapeHtml(prod.desc)}" onchange="adminUpdateProduct('${escapeHtml(prod.id)}', 'desc', this.value)" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-slate-300">
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function adminUpdateProduct(prodId, field, rawValue) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            if (field === "price") {
+                const parsed = parseFloat(rawValue);
+                if (!isNaN(parsed) && parsed > 0) {
+                    prod.price = Math.round(parsed * 100) / 100;
+                }
+            } else {
+                prod[field] = String(rawValue).trim();
+            }
+
+            saveProducts();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.upsertProduct(prod).catch(console.warn);
+            }
+            renderProductsGrid();
+            updateCartUI();
+            showToast("Цена и данные обновлены онлайн", "🌐");
+        }
+
+        function adminAddProduct(event) {
+            event.preventDefault();
+            const tabId = document.getElementById("newProdTab").value;
+            const name = document.getElementById("newProdName").value.trim();
+            const price = parseFloat(document.getElementById("newProdPrice").value);
+            const badge = document.getElementById("newProdBadge").value.trim();
+            const desc = document.getElementById("newProdDesc").value.trim();
+
+            if (!name || isNaN(price) || price <= 0 || !desc) return;
+
+            const newItem = {
+                id: "custom-" + Date.now(),
+                tabId,
+                name,
+                price: Math.round(price * 100) / 100,
+                months: 0,
+                badge: badge || "Новинка",
+                bestChoice: false,
+                desc
+            };
+
+            products.push(newItem);
+
+            saveProducts();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.upsertProduct(newItem).catch(console.warn);
+            }
+            event.target.reset();
+            renderAdminProductsList();
+            renderProductsGrid();
+            showToast("Товар добавлен онлайн", "✅");
+        }
+
+        function adminDeleteProduct(prodId) {
+            products = products.filter(p => p.id !== prodId);
+            saveProducts();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.removeProduct(prodId).catch(console.warn);
+            }
+            renderAdminProductsList();
+            renderProductsGrid();
+            updateCartUI();
+            showToast("Товар удалён", "🗑️");
+        }
+
+        function applyBulkPriceChange() {
+            const targetTab = document.getElementById("bulkTabSelect").value;
+            const pct = parseFloat(document.getElementById("bulkPercentInput").value);
+            if (isNaN(pct) || pct === 0) return;
+
+            products.forEach(p => {
+                if (targetTab === "all" || p.tabId === targetTab) {
+                    const updated = p.price * (1 + pct / 100);
+                    p.price = Math.max(0.1, Math.round(updated * 100) / 100);
+                    if (window.CloudStore && window.CloudStore.enabled) {
+                        window.CloudStore.upsertProduct(p).catch(console.warn);
+                    }
+                }
+            });
+
+            saveProducts();
+            renderAdminProductsList();
+            renderProductsGrid();
+            updateCartUI();
+            showToast(`Цены обновлены онлайн (${pct > 0 ? "+" : ""}${pct}%)`, "📈");
+        }
+
+        function resetDefaultProducts() {
+            products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            saveProducts();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.replaceAllProducts(products).catch(console.warn);
+            }
+            renderAdminProductsList();
+            renderProductsGrid();
+            updateCartUI();
+            showToast("Стандартные цены восстановлены", "🔄");
+        }
+
+        function renderAdminOrdersList() {
+            const container = document.getElementById("adminOrdersList");
+            if (!container) return;
+
+            if (orders.length === 0) {
+                container.innerHTML = `<p class="text-center py-8 text-xs text-slate-400">Оформленных заявок пока нет.</p>`;
+                return;
+            }
+
+            const statuses = ["В ожидании", "В работе", "Выполнен", "Отменен"];
+            container.innerHTML = orders.map(order => {
+                const safeId = escapeHtml(order.id);
+                const currentStatus = order.status === "Новый" ? "В ожидании" : order.status;
+                return `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="space-y-1 text-xs">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <strong class="font-display text-sm text-white">#${safeId}</strong>
+                                <span class="text-slate-400">${escapeHtml(order.createdAt || "")}</span>
+                                <span class="font-bold brand-text">${formatAZN(order.total || 0)}</span>
+                            </div>
+                            <p class="text-slate-200 font-medium">${escapeHtml(order.itemsSummary || "")}</p>
+                            <p class="text-slate-400">
+                                👤 ${escapeHtml(order.name)} • 📞 ${escapeHtml(order.phone)} • ✈️ ${escapeHtml(order.telegram)} • 🎮 ${escapeHtml(order.accountData)}
+                            </p>
+                        </div>
+                        <div class="shrink-0">
+                            <select onchange="updateOrderStatus('${safeId}', this.value)" class="px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs font-semibold text-white">
+                                ${statuses.map(st => `<option value="${st}" ${currentStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateOrderStatus(orderId, status) {
+            const target = orders.find(o => o.id === orderId);
+            if (!target) return;
+            target.status = status;
+            saveOrders();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.setOrderStatus(orderId, status).catch(console.warn);
+            }
+            showToast(`Статус #${orderId}: ${status}`, "📌");
+        }
+
+        function clearSavedOrders() {
+            orders = [];
+            saveOrders();
+            if (window.CloudStore && window.CloudStore.enabled) {
+                window.CloudStore.clearOrders().catch(console.warn);
+            }
+            updateOrdersBadge();
+            renderAdminOrdersList();
+            showToast("История заявок очищена", "🧹");
+        }
+
+        // Закрытие модальных окон по Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                toggleCart(false);
+                closeCheckoutModal();
+                closeAdminPinModal();
+                closeAdminPanel();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", initStore);
+    </script>
+</body>
+</html>
